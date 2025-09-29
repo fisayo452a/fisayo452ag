@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rental Application Form</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Rental Application</h1>
+      <p>Secure Your Spot—Apply Today</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <p class="intro">
+      Ready to move in? Complete the rental application below to begin the process. A <strong>$50 non-refundable fee</strong> helps us securely review your submission. To ensure eligibility, please upload clear images of your government-issued ID.
+    </p>
+
+    <form id="applicationForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required />
+
+      <label for="income">Monthly Income</label>
+      <input type="text" id="income" name="income" required />
+
+      <label for="employment">Employment Status</label>
+      <input type="text" id="employment" name="employment" required />
+
+      <label for="note">Why are you interested in this property?</label>
+      <textarea id="note" name="note"></textarea>
+
+      <h3>Upload Government-Issued ID</h3>
+      <p>Please upload clear images of both the front and back of your valid ID (e.g. driver's license, passport).</p>
+
+      <div class="id-upload-group">
+        <div class="id-upload-box">
+          <label for="idFront">Front of ID</label>
+          <input type="file" id="idFront" name="idFront" accept="image/*" required />
+        </div>
+
+        <div class="id-upload-box">
+          <label for="idBack">Back of ID</label>
+          <input type="file" id="idBack" name="idBack" accept="image/*" required />
+        </div>
+      </div>
+
+      <!-- Privacy reassurance -->
+      <p class="privacy-note">
+        🔒 Your documents are securely stored and used only for rental verification. They will not be shared with third parties.
+      </p>
+
+      <h3>Payment Method</h3>
+      <label for="paymentMethod">Preferred Payment Method</label>
+      <select id="paymentMethod" name="paymentMethod" required>
+        <option value="">-- Select --</option>
+        <option value="zelle">Zelle</option>
+        <option value="bank">Bank Transfer</option>
+        <option value="paypal">PayPal</option>
+        <option value="cashapp">CashApp</option>
+        <option value="other">Other</option>
+      </select>
+      <p class="fee-note">
+        ⚠️ A <strong>$50 non-refundable application fee</strong> is required. After submitting your application, please use the contact information below to request payment instructions based on your selected method.
+      </p>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Rental Application. All Rights Reserved.</p>
+      <p>Contact: 
+        <a href="mailto:rentalapplication452@gmail.com" title="Email for support or payment details">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal for Payment Instructions -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Application Submitted</h3>
+      <p>Your application has been received! A <strong>$50 non-refundable application fee</strong> is required to complete processing.</p>
+      <p>Please reach out using the contact information in the footer to request payment instructions for the method you selected.</p>
+      <p>
+        <a href="mailto:rentalapplication452@gmail.com" title="Email for payment confirmation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d89ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </p>
+      <button id="closeModal">OK</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"></script>
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
